@@ -34,14 +34,18 @@ function Layout() {
     navigate('/');
   }
 
+  function brandDestination() {
+    return authenticated ? '/dashboard' : '/';
+  }
+
   return <>
     <nav>
-      <Link to="/">Instant Tutor</Link>
+      <Link to={brandDestination()}>Instant Tutor</Link>
       <div>
         {authenticated ? (
           <div className="nav-actions">
             <Link to="/dashboard">Dashboard</Link>
-            <button type="button" onClick={signOut}>Sign out</button>
+            <button type="button" onClick={signOut}>Log out</button>
           </div>
         ) : (
           <div className="nav-actions">

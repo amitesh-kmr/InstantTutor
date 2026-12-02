@@ -283,38 +283,63 @@ export default function App() {
     }
   }
 
-    function logout() {
-    localStorage.removeItem('instantTutorToken');
-    localStorage.removeItem('instantTutorRole');
-    localStorage.removeItem('instantTutorName');
-    window.dispatchEvent(new CustomEvent('instantTutorAuthChanged'));
-    setRole('');
-    navigate('/');
-    }
+    if (location.pathname === '/register') return <main className="auth-page">
+    <section className="auth-promo">
+      <span className="auth-badge">Join Instant Tutor</span>
+      <h1>Learning becomes easier with the right guidance.</h1>
+      <p>Create an account to find qualified tutors nearby or share your expertise with local families.</p>
+      <ul>
+        <li>Verified local tutor profiles</li>
+        <li>Flexible hourly booking</li>
+        <li>Simple rescheduling and cancellation</li>
+      </ul>
+    </section>
+    <section className="auth-card-wrap">
+      <div className="auth-card"><h2>Create account</h2><p className="auth-subtitle">Choose your role and get started.</p>
+        <form onSubmit={event => auth(event, 'register')}>
+          <label>Full name<input name="name" placeholder="Enter your full name" required /></label>
+          <label>Email address<input name="email" type="email" placeholder="name@example.com" required /></label>
+          <label>Password<input name="password" type="password" minLength={8} maxLength={72} placeholder="Minimum 8 characters" required /></label>
+          <label>I am a<select name="role"><option value="PARENT">Parent</option><option value="TUTOR">Tutor</option></select></label>
+          <button>Create account</button>
+          <p className="auth-message">{message}</p>
+          <p className="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+        </form>
+      </div>
+    </section>
+    </main>;
 
-  if (location.pathname === '/register') return <main className="card"><h1>Create account</h1>
-    <form onSubmit={event => auth(event, 'register')}>
-      <input name="name" placeholder="Full name" required />
-      <input name="email" type="email" placeholder="Email" required />
-      <input name="password" type="password" minLength={8} maxLength={72} placeholder="Password" required />
-      <select name="role"><option value="PARENT">Parent</option><option value="TUTOR">Tutor</option></select>
-      <button>Create account</button><p>{message}</p>
-    </form></main>;
-
-  if (location.pathname === '/login') return <main className="card"><h1>Sign in</h1>
-    <form onSubmit={event => auth(event, 'login')}>
-      <input name="email" type="email" placeholder="Email" required />
-      <input name="password" type="password" placeholder="Password" required />
-      <button>Sign in</button><p>{message}</p>
-    </form></main>;
+    if (location.pathname === '/login') return <main className="auth-page">
+    <section className="auth-promo auth-promo-login">
+      <span className="auth-badge">Welcome back</span>
+      <h1>Continue where you left off.</h1>
+      <p>Sign in to manage your tutor search, availability, bookings, and upcoming sessions.</p>
+    </section>
+    <section className="auth-card-wrap">
+      <div className="auth-card"><h2>Sign in</h2><p className="auth-subtitle">Enter your account details.</p>
+        <form onSubmit={event => auth(event, 'login')}>
+          <label>Email address<input name="email" type="email" placeholder="name@example.com" required /></label>
+          <label>Password<input name="password" type="password" placeholder="Enter your password" required /></label>
+          <button>Sign in</button>
+          <p className="auth-message">{message}</p>
+          <p className="auth-switch">New to Instant Tutor? <a href="/register">Create account</a></p>
+        </form>
+      </div>
+    </section>
+    </main>;
 
     if (location.pathname === '/dashboard') return <main className="dashboard">
-    <header>
+    <header className="dashboard-header">
+      <span className="dashboard-role">{role === 'TUTOR' ? 'Tutor workspace' : 'Parent workspace'}</span>
       <h1>
         {role === 'TUTOR' && <>Tutor dashboard{localStorage.getItem('instantTutorName') && <>: <span className="dashboard-name">{localStorage.getItem('instantTutorName')}</span></>}</>}
         {role === 'PARENT' && <>Parent dashboard{localStorage.getItem('instantTutorName') && <>: <span className="dashboard-name">{localStorage.getItem('instantTutorName')}</span></>}</>}
       </h1>
-      <button onClick={logout}>Sign out</button>
+      <p className="dashboard-subtitle">
+        {role === 'TUTOR'
+          ? 'Manage your profile, update availability, and stay ready for new booking requests.'
+          : 'Find nearby tutors, request sessions, and track all bookings from one place.'}
+      </p>
     </header>
     <p className="message">{message}</p>
 
